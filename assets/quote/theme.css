@@ -1,0 +1,251 @@
+/* Autoglass Clinic quote funnel theme (extracted from live quote.autoglassclinic.be) */
+.funnel-app-root {
+  --_primitive-color-base-black: #000;
+  --_primitive-color-base-white: #fff;
+  --_primitive-color-sand-0: #fdfdfc;
+  --_primitive-color-sand-1: #f8f8f6;
+  --_primitive-color-sand-2: #f4f3f1;
+  --_primitive-color-sand-3: #efeeea;
+  --_primitive-color-sand-4: #e9e8e3;
+  --_primitive-color-sand-5: #e4e2dd;
+  --_primitive-color-sand-6: #deddd7;
+  --_primitive-color-sand-7: #d6d5cf;
+  --_primitive-color-sand-8: #cac9c4;
+  --_primitive-color-sand-9: #b7b6b1;
+  --_primitive-color-sand-10: #8c8b88;
+  --_primitive-color-sand-11: #767572;
+  --_primitive-color-sand-12: #62615f;
+  --_primitive-color-sand-13: #4e4d4b;
+  --_primitive-color-sand-14: #373735;
+  --_primitive-color-sand-15: #1f1e1d;
+  --_primitive-color-red-0: #fffcfc;
+  --_primitive-color-red-11: #e40032;
+  --_primitive-color-red-12: #c5002a;
+  --_primitive-color-red-13: #9f0020;
+  --_primitive-color-tomato-0: #fffcfc;
+  --_primitive-color-tomato-4: #fce2e1;
+  --_primitive-color-tomato-5: #fbdbd9;
+  --_primitive-color-tomato-6: #fbd4d1;
+  --_primitive-color-tomato-10: #f45434;
+  --_primitive-color-tomato-11: #cf4529;
+  --_primitive-color-tomato-12: #ae3921;
+  --_primitive-color-tomato-13: #8d2c18;
+  --_primitive-color-cyan-1: #eff9ff;
+  --_primitive-color-cyan-2: #e4f6ff;
+  --_primitive-color-cyan-4: #caeeff;
+  --_primitive-color-cyan-6: #ade5ff;
+  --_primitive-color-cyan-9: #0cc6f1;
+  --_primitive-color-cyan-11: #057f9d;
+  --_primitive-color-cyan-12: #036a83;
+  --_primitive-color-cyan-13: #025569;
+  --_primitive-color-grass-0: #f8fef9;
+  --_primitive-color-grass-1: #e8fdeb;
+  --_primitive-color-grass-2: #d7fcdc;
+  --_primitive-color-grass-3: #c4fbcb;
+  --_primitive-color-grass-10: #419d53;
+  --_primitive-color-grass-11: #368444;
+  --_primitive-color-grass-12: #2c6e38;
+  --_primitive-color-yellow-1: #fff8e0;
+  --_primitive-color-yellow-2: #fff3c8;
+  --_primitive-color-yellow-3: #ffeeab;
+  --_primitive-color-yellow-5: #ffe33d;
+  --_primitive-color-yellow-8: #e4c900;
+  --_primitive-color-yellow-9: #cfb600;
+  --_primitive-color-yellow-12: #6f6200;
+  --_primitive-color-yellow-15: #241f00;
+  --_primitive-color-light-blue-0: #fbfdff;
+  --_primitive-color-light-blue-10: #0094d2;
+  --_primitive-color-light-blue-11: #007db1;
+  --_primitive-color-light-blue-12: #006894;
+  --_primitive-color-light-blue-14: #003b56;
+  --_primitive-color-dark-blue-0: #fcfdff;
+  --_primitive-color-dark-blue-14: #003571;
+  --_primitive-color-alpha-black-2: rgb(5 35 76 / 2%);
+  --_primitive-color-alpha-black-3: rgb(5 35 76 / 3%);
+  --_primitive-color-alpha-black-4: rgb(5 35 76 / 5%);
+  --_primitive-color-alpha-black-5: rgb(5 35 76 / 6%);
+  --_primitive-color-alpha-black-6: rgb(5 35 76 / 8%);
+  --_primitive-color-alpha-black-7: rgb(5 35 76 / 11%);
+  --_primitive-color-alpha-black-8: rgb(5 35 76 / 17%);
+  --_primitive-color-alpha-black-9: rgb(5 35 76 / 20%);
+
+  --font-family-body: "Inter", "Inter Variable", system-ui, sans-serif;
+  --font-family-heading: "DIN Pro", "DIN", system-ui, sans-serif;
+  --font-family-button: "DIN Pro", "DIN", system-ui, sans-serif;
+  --font-weight-body-regular: 400;
+  --font-weight-body-strong: 600;
+  --font-weight-heading: 700;
+  --font-weight-button: 600;
+  --font-size-body-xs: .75rem;
+  --font-size-body-sm: .875rem;
+  --font-size-body-md: 1rem;
+  --font-size-body-lg: 1.125rem;
+  --line-height-body-xs: 1rem;
+  --line-height-body-sm: 1.125rem;
+  --line-height-body-md: 1.5rem;
+  --line-height-body-lg: 1.75rem;
+  /* Live quote theme heading scale (was undersized vs production) */
+  --font-size-heading-xs: 1.5rem;
+  --font-size-heading-sm: 2rem;
+  --font-size-heading-md: 2.5rem;
+  --font-size-heading-lg: 3rem;
+  --font-size-heading-xl: 3.75rem;
+  --line-height-heading-xs: 1.75rem;
+  --line-height-heading-sm: 2.25rem;
+  --line-height-heading-md: 3rem;
+  --line-height-heading-lg: 3.25rem;
+  --line-height-heading-xl: 4rem;
+  --font-letter-spacing-body: -.3px;
+  --font-letter-spacing-heading: -.3px;
+  --font-letter-spacing-button: -.3px;
+  --radius-sm: .375rem;
+  --radius-md: .5rem;
+  --radius-lg: .625rem;
+  --radius-xl: .75rem;
+  --header-logo-height: 1.125rem;
+  --header-logo-height-desktop: 1.875rem;
+  --card-border-radius: 1.5rem;
+
+  --selection-grid-fill: var(--_primitive-color-sand-0);
+  --selection-grid-fill-hover: var(--_primitive-color-alpha-black-3);
+  --selection-grid-fill-selected: var(--_primitive-color-dark-blue-14);
+  --selection-grid-border: var(--_primitive-color-alpha-black-9);
+  --selection-grid-border-hover: var(--_primitive-color-dark-blue-14);
+  --selection-grid-border-selected: var(--_primitive-color-dark-blue-14);
+  --selection-grid-text: var(--_primitive-color-sand-14);
+  --selection-grid-text-hover: var(--_primitive-color-sand-14);
+  --selection-grid-text-selected: var(--_primitive-color-dark-blue-0);
+
+  --input-surface: var(--_primitive-color-sand-0);
+  --input-surface-hover: var(--_primitive-color-sand-2);
+  --input-surface-active: var(--_primitive-color-sand-1);
+  --input-border: var(--_primitive-color-sand-10);
+  --input-border-hover: var(--_primitive-color-sand-11);
+  --input-border-active: var(--_primitive-color-sand-15);
+  --input-text: var(--_primitive-color-sand-14);
+  --input-text-placeholder: var(--_primitive-color-sand-11);
+  --input-radius-field: .375rem;
+
+  --button-text-offset-block-start: 0rem;
+  --button-border-radius-sm: 1rem;
+  --button-border-radius-md: 1.25rem;
+  --button-border-radius-lg: 1.5rem;
+  --button-border-radius-xl: 1.75rem;
+  --button-primary-fill: var(--_primitive-color-red-11);
+  --button-primary-fill-hover: var(--_primitive-color-red-12);
+  --button-primary-fill-active: var(--_primitive-color-red-12);
+  --button-primary-fill-disabled: var(--_primitive-color-alpha-black-6);
+  --button-primary-border: var(--_primitive-color-red-11);
+  --button-primary-border-hover: var(--_primitive-color-red-12);
+  --button-primary-icon: var(--_primitive-color-light-blue-0);
+  --button-primary-text: var(--_primitive-color-light-blue-0);
+  --button-primary-text-disabled: var(--_primitive-color-sand-11);
+  --button-secondary-fill: var(--_primitive-color-sand-4);
+  --button-secondary-fill-hover: var(--_primitive-color-sand-5);
+  --button-secondary-border: var(--_primitive-color-sand-4);
+  --button-secondary-border-hover: var(--_primitive-color-sand-5);
+  --button-secondary-icon: var(--_primitive-color-sand-14);
+  --button-secondary-text: var(--_primitive-color-sand-14);
+  --button-tertiary-fill: var(--_primitive-color-sand-14);
+  --button-tertiary-fill-hover: var(--_primitive-color-sand-15);
+  --button-tertiary-border: var(--_primitive-color-sand-14);
+  --button-tertiary-border-hover: var(--_primitive-color-sand-15);
+  --button-tertiary-icon: var(--_primitive-color-sand-0);
+  --button-tertiary-text: var(--_primitive-color-sand-0);
+
+  --campaign-banner-fill: #d9e2ff;
+  --campaign-banner-text: var(--_primitive-color-base-black);
+
+  --color-bg: var(--_primitive-color-sand-0);
+  --color-bg-inverse: var(--_primitive-color-base-black);
+  --color-surface: var(--_primitive-color-sand-0);
+  --color-surface-hover: var(--_primitive-color-sand-1);
+  --color-surface-secondary: var(--_primitive-color-sand-1);
+  --color-surface-success: var(--_primitive-color-grass-1);
+  --color-surface-info: var(--_primitive-color-cyan-1);
+  --color-surface-caution: var(--_primitive-color-yellow-1);
+  --color-surface-critical: var(--_primitive-color-tomato-4);
+  --color-surface-brand-subtle: var(--_primitive-color-red-0);
+  --color-fill-disabled: var(--_primitive-color-alpha-black-6);
+  --color-fill-secondary: var(--_primitive-color-sand-6);
+  --color-fill-brand: var(--_primitive-color-red-11);
+  --color-fill-brand-hover: var(--_primitive-color-red-12);
+  --color-fill-brand-secondary: var(--_primitive-color-dark-blue-14);
+  --color-fill-critical: var(--_primitive-color-tomato-12);
+  --color-fill-critical-hover: var(--_primitive-color-tomato-11);
+  --color-fill-transparent-hover: var(--_primitive-color-alpha-black-4);
+  --color-border: var(--_primitive-color-sand-3);
+  --color-border-secondary: var(--_primitive-color-sand-4);
+  --color-border-success: var(--_primitive-color-grass-10);
+  --color-border-info: var(--_primitive-color-cyan-9);
+  --color-border-caution: var(--_primitive-color-yellow-5);
+  --color-border-critical: var(--_primitive-color-tomato-12);
+  --color-border-focus: var(--_primitive-color-light-blue-10);
+  --color-border-brand: var(--_primitive-color-light-blue-10);
+  --color-border-divider: var(--_primitive-color-alpha-black-7);
+  --color-text: var(--_primitive-color-sand-14);
+  --color-text-body: var(--_primitive-color-sand-12);
+  --color-text-secondary: var(--_primitive-color-sand-12);
+  --color-text-disabled: var(--_primitive-color-sand-10);
+  --color-text-success: var(--_primitive-color-grass-12);
+  --color-text-info: var(--_primitive-color-cyan-12);
+  --color-text-caution: var(--_primitive-color-yellow-12);
+  --color-text-critical: var(--_primitive-color-tomato-13);
+  --color-text-critical-on-fill: var(--_primitive-color-tomato-0);
+  --color-text-brand: var(--_primitive-color-red-11);
+  --color-text-brand-on-subtle: var(--_primitive-color-red-13);
+  --color-text-brand-on-fill: var(--_primitive-color-red-0);
+  --color-text-brand-on-fill-secondary: var(--_primitive-color-dark-blue-0);
+  --color-link: var(--_primitive-color-light-blue-11);
+}
+
+
+@font-face {
+  font-family: "DIN Pro";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("/fonts/DIN/din-light.woff2") format("woff2");
+}
+@font-face {
+  font-family: "DIN";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("/fonts/DIN/din-light.woff2") format("woff2");
+}
+@font-face {
+  font-family: "DIN Pro";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/DIN/din.woff2") format("woff2");
+}
+@font-face {
+  font-family: "DIN";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/DIN/din.woff2") format("woff2");
+}
+@font-face {
+  font-family: "DIN Pro";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/DIN/din-bold.woff2") format("woff2");
+}
+@font-face {
+  font-family: "DIN";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/DIN/din-bold.woff2") format("woff2");
+}
+@font-face {
+  font-family: Inter;
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/assets/fonts/inter-latin-wght-normal-Dx4kXJAl.woff2") format("woff2");
+}

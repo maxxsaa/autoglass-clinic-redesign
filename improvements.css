@@ -1,0 +1,480 @@
+/* Surgical improvements on top of the live Autoglass Clinic CSS.
+   Do not restyle the whole site — only amplify price, rating, promo, and language. */
+
+/* Brand primary buttons — beat default :root zinc tokens from Next CSS layers */
+html[data-theme="autoglassclinic"] {
+  --button-color-primary-fill: #E40032;
+  --button-color-primary-fill-hover: #C5002A;
+  --button-color-primary-fill-active: #C5002A;
+  --button-color-primary-border: #E40032;
+  --button-color-primary-border-hover: #C5002A;
+  --button-color-primary-border-active: #C5002A;
+  --button-color-primary-text: #FFFFFF;
+  --icon-button-color-primary-fill: #E40032;
+  --icon-button-color-primary-border: #E40032;
+  --color-fill-brand: #E40032;
+  --color-brand: #E40032;
+  /* Default theme tokens were winning locally; match live Autoglass Clinic banner */
+  --campaign-banner-surface: #D9E2FF;
+  --campaign-banner-hover: #CCD7F4;
+  /* Live theme points this at --text-base (a size); effective color is black */
+  --campaign-banner-color-text: #000000;
+}
+
+/* --- Hero rating: keep live size; only ensure space after the star --- */
+.blok-hero .flex.gap-\[5px\].items-center > span.text-on-fill-secondary:last-child {
+  margin-left: 0.2rem;
+}
+
+/* ========== Commercial modifications (toggleable Off/On) ========== */
+html[data-agc-view="original"] [data-agc-mod] {
+  display: none !important;
+}
+html[data-agc-view="modified"] [data-agc-original] {
+  display: none !important;
+}
+
+/* --- Main hero: two-column layout + big €79 offer (modified) --- */
+html[data-agc-view="modified"] .agc-hero-row {
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 1.5rem 2.5rem;
+}
+
+html[data-agc-view="modified"] .agc-hero-row > .w-full.lg\:w-3\/5 {
+  flex: 1 1 auto !important;
+  width: auto !important;
+  max-width: 38rem;
+}
+
+.agc-hero-deal {
+  flex: 0 0 auto;
+  width: min(100%, 20.5rem);
+  margin-top: 0;
+  z-index: 12;
+}
+
+.agc-hero-deal-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.55rem;
+  padding: 1.35rem 1.4rem 1.15rem;
+  border-radius: 1rem;
+  color: #e9e8e3;
+  /* Frosted hero: blur what sits behind the card, light tint only for readability */
+  background: rgba(8, 12, 28, 0.22);
+  border: 1px solid rgba(233, 232, 227, 0.22);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.08) inset,
+    0 14px 40px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(22px) saturate(1.2);
+  -webkit-backdrop-filter: blur(22px) saturate(1.2);
+}
+
+.agc-hero-deal-tag {
+  font-family: var(--font-family-body, Inter, system-ui, sans-serif);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #fff;
+  background: rgba(228, 0, 50, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 0.4rem;
+  padding: 0.32rem 0.6rem;
+}
+
+.agc-hero-deal-tag sup {
+  font-size: 0.85em;
+  line-height: 0;
+  margin-left: 0.08em;
+}
+
+.agc-hero-deal-price {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  line-height: 0.95;
+  margin: 0.15rem 0 0.1rem;
+}
+
+.agc-hero-deal-amount {
+  font-family: var(--font-family-heading, DIN, system-ui, sans-serif);
+  font-weight: 700;
+  font-size: clamp(3.75rem, 9vw, 5.25rem);
+  letter-spacing: -0.04em;
+  color: #e40032;
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.35);
+}
+
+.agc-hero-deal-was {
+  font-family: var(--font-family-body, Inter, system-ui, sans-serif);
+  font-size: clamp(1.35rem, 3vw, 1.75rem);
+  font-weight: 500;
+  color: rgba(233, 232, 227, 0.55);
+  text-decoration: line-through;
+}
+
+.agc-hero-deal-title {
+  margin: 0;
+  font-family: var(--font-family-heading, DIN, system-ui, sans-serif);
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+  color: #fdfdfc;
+}
+
+.agc-hero-deal-sub {
+  margin: 0;
+  font-family: var(--font-family-body, Inter, system-ui, sans-serif);
+  font-size: 0.9rem;
+  line-height: 1.35;
+  color: rgba(233, 232, 227, 0.82);
+  text-wrap: pretty;
+}
+
+.agc-hero-deal-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.35rem;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: 0.55rem;
+  font-family: var(--font-family-body, Inter, system-ui, sans-serif);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: #fff;
+  background: #e40032;
+  border: 1px solid #e40032;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.agc-hero-deal-cta:hover {
+  background: #c5002a;
+  border-color: #c5002a;
+}
+
+.agc-hero-deal-cta:active {
+  transform: scale(0.98);
+}
+
+.agc-hero-deal-note {
+  margin: 0.15rem 0 0;
+  font-family: var(--font-family-body, Inter, system-ui, sans-serif);
+  font-size: 0.68rem;
+  line-height: 1.35;
+  color: rgba(233, 232, 227, 0.58);
+  text-wrap: pretty;
+}
+
+@media (max-width: 64rem) {
+  html[data-agc-view="modified"] .agc-hero-row {
+    flex-direction: column !important;
+    flex-wrap: wrap !important;
+    align-items: stretch !important;
+  }
+
+  html[data-agc-view="modified"] .agc-hero-row > .w-full.lg\:w-3\/5 {
+    max-width: none;
+    width: 100% !important;
+  }
+
+  .agc-hero-deal {
+    width: 100%;
+    max-width: 22rem;
+    margin-top: 0.75rem;
+  }
+}
+
+/* Quote funnel: same frosted-hero language as the main hero offer card.
+   Page bg is light, so we seed the strip with the hero photo, then frost it. */
+html[data-agc-view="modified"] .agc-deal {
+  flex-shrink: 0;
+  padding-inline: var(--root-gutter, 1.25rem);
+  padding-block: 0.65rem 0.15rem;
+}
+
+.agc-deal-inner {
+  --agc-deal-hero: url("https://cdn.sanity.io/images/tbtsojex/production/a7224db8fb685d2e3d906233d26f138c1665e99c-1920x1080.jpg?auto=format&fit=max&q=75&rect=0,240,1920,840&w=1440");
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.1rem;
+  width: 100%;
+  padding: 0.95rem 1.15rem;
+  border-radius: 1rem;
+  color: #e9e8e3;
+  background: rgba(8, 12, 28, 0.22);
+  border: 1px solid rgba(233, 232, 227, 0.22);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.08) inset,
+    0 14px 40px rgba(0, 0, 0, 0.22);
+  backdrop-filter: blur(22px) saturate(1.2);
+  -webkit-backdrop-filter: blur(22px) saturate(1.2);
+}
+
+.agc-deal-inner::before {
+  content: "";
+  position: absolute;
+  inset: -24px;
+  z-index: -1;
+  background-image: var(--agc-deal-hero);
+  background-size: cover;
+  background-position: center 40%;
+  filter: blur(18px) saturate(1.15);
+  transform: scale(1.08);
+}
+
+.agc-deal-inner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(8, 12, 28, 0.42);
+  pointer-events: none;
+}
+
+.agc-deal-tag {
+  flex-shrink: 0;
+  font-family: var(--font-family-body, Inter, system-ui, sans-serif);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #fff;
+  background: rgba(228, 0, 50, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 0.4rem;
+  padding: 0.35rem 0.65rem;
+}
+
+.agc-deal-price {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.agc-deal-amount {
+  font-family: var(--font-family-heading, DIN, system-ui, sans-serif);
+  font-weight: 700;
+  font-size: clamp(2.35rem, 5vw, 3rem);
+  letter-spacing: -0.03em;
+  color: #e40032;
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.35);
+}
+
+.agc-deal-was {
+  font-family: var(--font-family-body, Inter, system-ui, sans-serif);
+  font-size: clamp(1.2rem, 2.5vw, 1.45rem);
+  font-weight: 500;
+  color: rgba(233, 232, 227, 0.55);
+  text-decoration: line-through;
+}
+
+.agc-deal-copy {
+  flex: 1 1 12rem;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.agc-deal-title {
+  margin: 0;
+  font-family: var(--font-family-heading, DIN, system-ui, sans-serif);
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+  color: #fdfdfc;
+}
+
+.agc-deal-sub {
+  margin: 0;
+  font-family: var(--font-family-body, Inter, system-ui, sans-serif);
+  font-size: 0.875rem;
+  line-height: 1.35;
+  color: rgba(233, 232, 227, 0.82);
+  text-wrap: pretty;
+}
+
+.agc-deal-tag sup {
+  font-size: 0.85em;
+  line-height: 0;
+  margin-left: 0.1em;
+}
+
+html[data-agc-view="modified"] .agc-deal-footnote {
+  margin: 0.75rem 0 0;
+  padding: 0 0.15rem;
+  font-family: var(--font-family-body, Inter, system-ui, sans-serif);
+  font-size: 0.72rem;
+  line-height: 1.4;
+  font-weight: 400;
+  color: #8c8b88;
+  text-wrap: pretty;
+}
+
+.agc-deal-footnote span {
+  margin-right: 0.15rem;
+}
+
+@media (max-width: 40rem) {
+  .agc-deal-inner {
+    padding: 0.85rem 1rem;
+  }
+}
+
+/* Hide inert dialogs that would show as empty overlays in static dump */
+dialog:not([open]) {
+  display: none !important;
+}
+
+/* Compare toggle — dual Off / On control (neutral / shadcn) */
+.agc-compare {
+  position: fixed;
+  right: 12px;
+  bottom: 12px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  padding: 8px;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.04),
+    0 8px 24px rgba(0, 0, 0, 0.08);
+  color: #171717;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
+  user-select: none;
+}
+
+.agc-compare-label {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #737373;
+  text-align: center;
+  padding: 0 2px;
+}
+
+.agc-compare-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 8px;
+  background: #f5f5f5;
+  border: 1px solid #e5e5e5;
+}
+
+.agc-compare-btn {
+  appearance: none;
+  border: 0;
+  margin: 0;
+  cursor: pointer;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  font: 500 12px/1 ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
+  letter-spacing: 0.01em;
+  color: #737373;
+  background: transparent;
+  box-shadow: none;
+  transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.agc-compare-btn:hover {
+  color: #171717;
+}
+
+.agc-compare-btn.is-active {
+  background: #171717;
+  color: #fafafa;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.agc-compare-btn:focus-visible {
+  outline: 2px solid #171717;
+  outline-offset: 2px;
+}
+
+
+
+
+/* Next/Image LQIP leftovers (no React hydration on static mirror) */
+img[data-lqip="true"] {
+  display: none !important;
+}
+img[data-loading="true"] {
+  position: static !important;
+  width: 100% !important;
+  height: auto !important;
+  opacity: 1 !important;
+  z-index: auto !important;
+  pointer-events: auto !important;
+}
+
+
+/* --- Header themes (over-hero vs scrolled) --- */
+header[data-agc-header="over-hero"] {
+  background-color: transparent !important;
+}
+header[data-agc-header="over-hero"] > div {
+  color: var(--color-on-fill, #e9e8e3);
+}
+header[data-agc-header="over-hero"] [data-button-variant="primary"] {
+  background-color: #e40032 !important;
+  border-color: #e40032 !important;
+  color: #fff !important;
+}
+header[data-agc-header="over-hero"] [data-button-variant="outline"] {
+  background-color: rgba(0, 0, 0, 0.62) !important;
+  border-color: rgba(255, 255, 255, 0.46) !important;
+  color: #fdfdfc !important;
+}
+header[data-agc-header="over-hero"] button[aria-controls="mobile-menu"] {
+  color: #e9e8e3 !important;
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  border-color: transparent !important;
+}
+header[data-agc-header="over-hero"] button[aria-controls="mobile-menu"]:hover {
+  background-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+header[data-agc-header="solid"] {
+  background-color: var(--page-color-bg, #fff) !important;
+}
+header[data-agc-header="solid"] > div {
+  color: inherit;
+}
+header[data-agc-header="solid"] [data-button-variant="primary"] {
+  background-color: #e40032 !important;
+  border-color: #e40032 !important;
+  color: #fff !important;
+}
+header[data-agc-header="solid"] [data-button-variant="outline"] {
+  background-color: transparent !important;
+  border-color: currentColor !important;
+  color: #1f1e1d !important;
+}
+header[data-agc-header="solid"] button[aria-controls="mobile-menu"] {
+  color: #1f1e1d !important;
+  background-color: transparent !important;
+  border-color: currentColor !important;
+}
+header[data-agc-header="solid"] button[aria-controls="mobile-menu"]:hover {
+  background-color: var(--color-surface, #f8f8f6) !important;
+}
