@@ -1,15 +1,26 @@
 /**
- * Bottom-right Off / On control: Original (off) vs Modified (on).
+ * Bottom-right variant selector:
+ * 1 = Today (live site)
+ * 2 = Slight changes
+ * 3 = Advanced
  * Persists across pages via localStorage.
  */
 (function () {
   var KEY = 'agc-view';
-  var DEFAULT = 'modified';
+  var DEFAULT = '2';
+  var VALID = { '1': true, '2': true, '3': true };
+
+  function normalize(v) {
+    if (VALID[v]) return v;
+    // migrate old Off/On values
+    if (v === 'original') return '1';
+    if (v === 'modified') return '2';
+    return DEFAULT;
+  }
 
   function read() {
     try {
-      var v = localStorage.getItem(KEY);
-      return v === 'original' || v === 'modified' ? v : DEFAULT;
+      return normalize(localStorage.getItem(KEY));
     } catch (e) {
       return DEFAULT;
     }
@@ -36,12 +47,13 @@
     var wrap = document.createElement('div');
     wrap.className = 'agc-compare';
     wrap.setAttribute('role', 'group');
-    wrap.setAttribute('aria-label', 'Afficher les modifications');
+    wrap.setAttribute('aria-label', 'Choisir une variante');
     wrap.innerHTML =
-      '<span class="agc-compare-label">Modifications</span>' +
-      '<div class="agc-compare-switch">' +
-      '<button type="button" class="agc-compare-btn" data-agc-set="original">Off</button>' +
-      '<button type="button" class="agc-compare-btn" data-agc-set="modified">On</button>' +
+      '<span class="agc-compare-label">Variante</span>' +
+      '<div class="agc-compare-switch agc-compare-switch-3">' +
+      '<button type="button" class="agc-compare-btn" data-agc-set="1" title="Site actuel">1<span class="agc-compare-hint">Today</span></button>' +
+      '<button type="button" class="agc-compare-btn" data-agc-set="2" title="Légères améliorations">2<span class="agc-compare-hint">Slight</span></button>' +
+      '<button type="button" class="agc-compare-btn" data-agc-set="3" title="Améliorations avancées">3<span class="agc-compare-hint">Advanced</span></button>' +
       '</div>';
 
     wrap.addEventListener('click', function (e) {
@@ -56,7 +68,6 @@
     apply(read());
   }
 
-  // Apply early to avoid flash of wrong mode once CSS is ready
   document.documentElement.setAttribute('data-agc-view', read());
 
   if (document.readyState === 'loading') {

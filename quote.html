@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr" data-agc-view="modified">
+<html lang="fr" data-agc-view="2">
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
@@ -71,8 +71,8 @@
   </div>
 </header>
 
-<!-- IMPROVEMENT: focus the funnel on the €79 impact-repair deal -->
-<aside class="agc-deal" data-agc-mod role="region" aria-label="Offre réparation d’impact à 79 euros">
+<!-- Variant 2: single €79 deal -->
+<aside class="agc-deal" data-agc-v2 role="region" aria-label="Offre réparation d’impact à 79 euros">
   <div class="agc-deal-inner">
     <span class="agc-deal-tag" aria-describedby="offre-limitee-conditions">Offre limitée<sup aria-hidden="true">*</sup></span>
     <div class="agc-deal-price" aria-label="79 euros au lieu de 99 euros">
@@ -82,6 +82,26 @@
     <div class="agc-deal-copy">
       <p class="agc-deal-title">Réparation d’impact</p>
       <p class="agc-deal-sub">Entrez votre plaque pour savoir si vous pouvez en bénéficier</p>
+    </div>
+  </div>
+</aside>
+
+<!-- Variant 3: insured 0 € / not insured 79 € -->
+<aside class="agc-deal" data-agc-v3 role="region" aria-label="Tarifs réparation d’impact">
+  <div class="agc-deal-inner">
+    <span class="agc-deal-tag" aria-describedby="offre-limitee-conditions">Offre limitée<sup aria-hidden="true">*</sup></span>
+    <div class="agc-deal-split">
+      <div class="agc-deal-lane agc-deal-lane-insured">
+        <span class="agc-deal-lane-label">Assuré</span>
+        <span class="agc-deal-lane-price">0&nbsp;€</span>
+        <p class="agc-deal-lane-sub">On règle avec votre assureur</p>
+      </div>
+      <div class="agc-deal-lane agc-deal-lane-promo">
+        <span class="agc-deal-lane-label">Non assuré</span>
+        <span class="agc-deal-lane-price">79&nbsp;€</span>
+        <span class="agc-deal-lane-was">99&nbsp;€</span>
+        <p class="agc-deal-lane-sub">Particuliers · jusqu’au 31/12</p>
+      </div>
     </div>
   </div>
 </aside>
@@ -96,11 +116,20 @@
           <a href="https://www.autoglassclinic.be/fr/vie-privee" target="_blank" rel="noreferrer">Lire notre politique de confidentialité</a>
         </p>
       </hgroup>
+
+      <ul class="agc-trust" data-agc-v3 aria-label="Points de confiance">
+        <li><strong>4.8</strong>/5 avis clients</li>
+        <li><strong>36</strong> centres</li>
+        <li>Garantie <strong>à vie</strong></li>
+        <li>Toutes <strong>assurances</strong></li>
+      </ul>
+
       <form class="_form_8cd0434" novalidate onsubmit="event.preventDefault();">
         <div>
           <label class="_label_7c979ea _font-body-sm_34481e2 _font-body-strong_2e959d9" for="licensePlate">Plaque d'immatriculation</label>
-          <input class="_input_c3300a7 _surface_ba96b27 _surfaceHover_4942e85 _placeholder_42c828b _font_d18e931" id="licensePlate" aria-describedby="licensePlate-description" placeholder="Entrez la plaque d'immatriculation" autocapitalize="characters" type="text" name="licensePlate"/>
+          <input class="_input_c3300a7 _surface_ba96b27 _surfaceHover_4942e85 _placeholder_42c828b _font_d18e931" id="licensePlate" aria-describedby="licensePlate-description agc-plate-why" placeholder="Entrez la plaque d'immatriculation" autocapitalize="characters" type="text" name="licensePlate"/>
           <p id="licensePlate-description" class="_description_c0ad7fe _font-body-sm_34481e2">Format : 1ABC123 ou ABC123</p>
+          <p id="agc-plate-why" class="agc-plate-why" data-agc-v3>La plaque sert à identifier le bon pare-brise pour votre véhicule.</p>
         </div>
         <div class="_group_ab24f4c _directionVertical_0961d91">
           <button type="submit" class="_button_d99b81e _sizeXLarge_faa0f8d _font-body-md_70e8562 _variantPrimary_d0c1cca" title="Continuer">Continuer</button>
@@ -127,7 +156,7 @@
   </aside>
   <p class="agc-deal-footnote" data-agc-mod id="offre-limitee-conditions">
     <span aria-hidden="true">*</span>
-    Offre valable jusqu’au 31/12/2026 inclus, pour les clients particuliers sans n° de TVA, non assurés bris de glace. Réparation d’impact à 79&nbsp;€ au lieu de 99&nbsp;€.
+    Offre valable jusqu’au 31/12/2026 inclus, pour les clients particuliers sans n° de TVA, non assurés bris de glace. Réparation d’impact à 79&nbsp;€ au lieu de 99&nbsp;€. Assuré bris de glace&nbsp;: 0&nbsp;€.
   </p>
 </footer>
 
